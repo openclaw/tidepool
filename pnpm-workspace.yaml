@@ -1,6 +1,8 @@
 packages:
   - plugins/*
 overrides:
+  # Remove when the development host ships a patched parser.
+  "openclaw@2026.12.16>parse5@8.0.1": 8.1.1
   # OpenClaw 2026.12.16 pins minimatch 10.2.6, which predates the fixes in 11.0.8.
   "openclaw>minimatch@10.2.6": 11.0.19
 allowBuilds:
