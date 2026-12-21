@@ -1,9 +1,10 @@
 packages:
   - plugins/*
+overrides:
+  # OpenClaw 2026.12.16 pins minimatch 10.2.6, which predates the fixes in 11.0.8.
+  "openclaw>minimatch@10.2.6": 11.0.19
 allowBuilds:
   "@google/genai": true
   esbuild: true
-  koffi: true
   openclaw: true
   protobufjs: true
-  tree-sitter-bash: true

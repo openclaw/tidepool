@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Remove the unused TypeBox dependency from both themes and refresh the OpenClaw build tools.
 - Refresh OpenClaw, TypeBox, and pnpm dependencies, and validate built plugin manifests in CI.
 - Keep Lobster fonts and artwork installed across Control UI plugin reloads. Thanks @SebTardif!
 - Keep Red Hat fonts and artwork installed across Control UI plugin reloads. Thanks @SebTardif!
