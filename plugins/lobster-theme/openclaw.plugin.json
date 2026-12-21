@@ -22,13 +22,13 @@
     }
   ],
   "version": "0.1.0",
+  "controlUi": {
+    "entry": "dist/control-ui/65cf7f6c136024c3b57ecc41a990674b8786e9969fd9a68b0d006fbe5e7e64cf/index.js",
+    "styles": [
+      "dist/control-ui/65cf7f6c136024c3b57ecc41a990674b8786e9969fd9a68b0d006fbe5e7e64cf/index.css"
+    ]
+  },
   "contracts": {
     "tools": []
-  },
-  "controlUi": {
-    "entry": "dist/control-ui/d64c01f7df0f415bb710f41f8516a41b0b7888cfe261a01da1afceab4003521c/index.js",
-    "styles": [
-      "dist/control-ui/d64c01f7df0f415bb710f41f8516a41b0b7888cfe261a01da1afceab4003521c/index.css"
-    ]
   }
 }

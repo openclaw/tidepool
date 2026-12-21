@@ -1,39 +1,20 @@
-// The Control UI host activates a replacement plugin, then disposes the previous
-// owner. Each activation must install its own nodes and remove only those
-// objects. Removing by id deletes the replacement after it reused the old nodes.
-
-export type OwnedThemeNode = {
-  id: string;
-  remove(): void;
+type ThemeHost<T> = {
+  getElementById(id: string): { replaceWith(node: T): void } | null;
+  head: { append(node: T): void };
 };
 
-export type ThemeNodeHost<Node extends OwnedThemeNode> = {
-  getElementById(id: string): { replaceWith(node: Node): void } | null;
-  head: { append(node: Node): void };
-};
-
-export function bindOwnedThemeNodes<Node extends OwnedThemeNode>(
-  host: ThemeNodeHost<Node>,
-  fonts: Node,
-  artwork: Node,
+export function bindOwnedThemeNodes<T extends { id: string; remove(): void }>(
+  host: ThemeHost<T>,
+  ...nodes: T[]
 ): () => void {
-  const owned = [fonts, artwork].map((node) => installOwnedNode(host, node));
-  return () => {
-    for (const node of owned) {
-      node.remove();
-    }
-  };
-}
-
-function installOwnedNode<Node extends OwnedThemeNode>(
-  host: ThemeNodeHost<Node>,
-  node: Node,
-): Node {
-  const existing = host.getElementById(node.id);
-  if (existing) {
-    existing.replaceWith(node);
-  } else {
-    host.head.append(node);
+  for (const node of nodes) {
+    const previous = host.getElementById(node.id);
+    if (previous) previous.replaceWith(node);
+    else host.head.append(node);
   }
-  return node;
+
+  // A replacement activation can reuse the IDs before the host disposes this one.
+  return () => {
+    for (const node of nodes) node.remove();
+  };
 }

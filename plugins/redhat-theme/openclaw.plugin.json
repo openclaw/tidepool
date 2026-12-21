@@ -23,9 +23,9 @@
   ],
   "version": "0.1.0",
   "controlUi": {
-    "entry": "dist/control-ui/9969ccaa1e8b99cf5e8064c2c3bd3dae4d76f5b8dc4869b0bcbccc280be6c4f7/index.js",
+    "entry": "dist/control-ui/a8c06a1e1f04c0187358af73d20dd89b5e8ba0fd441ca5621ce075dd35362116/index.js",
     "styles": [
-      "dist/control-ui/9969ccaa1e8b99cf5e8064c2c3bd3dae4d76f5b8dc4869b0bcbccc280be6c4f7/index.css"
+      "dist/control-ui/a8c06a1e1f04c0187358af73d20dd89b5e8ba0fd441ca5621ce075dd35362116/index.css"
     ]
   },
   "contracts": {

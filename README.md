@@ -1,32 +1,57 @@
-# tidepool
+# Tidepool
 
-Experimental [OpenClaw](https://github.com/openclaw/openclaw) plugins that are too playful, too specific, or too new for the monorepo. Small creatures live here: themes, composer critters, status vocabularies, dashboard toys. Everything is a normal OpenClaw plugin with an `openclaw.plugin.json`, so anything that grows up can move into the monorepo or ClawHub unchanged.
+Tidepool contains experimental [OpenClaw](https://github.com/openclaw/openclaw) plugins. Each theme works on its own and includes light and dark palettes.
 
-## Plugins
-
-| Plugin | What it does |
+| Theme | Appearance |
 | --- | --- |
-| [`redhat-theme`](plugins/redhat-theme) | A professional Red Hat look: Red Hat Red on neutral grays, the Red Hat type family, no lobster, a penguin in a fedora on the ledge, and build-and-deploy status words. |
-| [`lobster-theme`](plugins/lobster-theme) | A calm deep-sea Lobster look: ember and teal on black-teal or sand, Space Grotesk and Fraunces, one big line-art lobster across the canvas, and a composer with pincer-tip corners. |
+| [Red Hat](plugins/redhat-theme) | Neutral grays, red buttons, Red Hat fonts, build and deployment status messages, and a penguin in a fedora. |
+| [Lobster](plugins/lobster-theme) | Teal or sand backgrounds, orange accents, lobster artwork, and a composer with scooped corners. |
 
-## Using a plugin
+## Install a theme
 
-```bash
+Use Node.js 24.22.1 or newer in the 24.x line (24.24.0 recommended) and pnpm 12.30.1. Build both themes from the repository root.
+
+```sh
 git clone https://github.com/openclaw/tidepool.git
-cd tidepool && pnpm install && pnpm build
-openclaw plugins install ./plugins/redhat-theme
+cd tidepool
+pnpm install --frozen-lockfile
+pnpm build
 ```
 
-Then pick the theme in **Settings → Appearance**, or ask the agent to switch to it. Native polish (fonts, artwork, hand-tuned tokens) loads only when **Settings → Labs → Custom plugin UI** is enabled; the portable palette works without it.
+The build writes each bundle to `dist/` and records its paths in `openclaw.plugin.json`. Pack the theme before installing it. Copying a workspace directory can leave broken dependency links in the installer’s staging directory.
+
+For Red Hat, run these commands from the repository root.
+
+```sh
+pnpm -C plugins/redhat-theme pack --out ../../redhat-theme.tgz
+openclaw plugins install ./redhat-theme.tgz
+```
+
+For Lobster, run
+
+```sh
+pnpm -C plugins/lobster-theme pack --out ../../lobster-theme.tgz
+openclaw plugins install ./lobster-theme.tgz
+```
+
+Review the local source and requested capabilities before confirming. For a trusted archive in a noninteractive shell, add `--force --accept-capabilities` after `install` to confirm both prompts. Restart the Gateway to load the theme.
+
+Choose the theme in **Settings → Appearance**. Turn on **Settings → Labs → Custom plugin UI** for artwork, Google Fonts and additional styles. The portable palette works with that setting off.
 
 ## Development
 
-Use Node.js 24.22.1 or newer in the 24.x line and pnpm 12.30.1. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, and `pnpm check` before submitting changes. Tests cover plugin reloads. The build type-checks and bundles each plugin, and the final check validates both built manifests.
+After installing dependencies, run
 
-## Adding a plugin
+```sh
+pnpm test
+pnpm build
+pnpm check
+```
 
-Create `plugins/<name>/` with `openclaw.plugin.json`, a `package.json` named `@openclaw/tidepool-<name>`, and a README with one screenshot. Keep it self-contained: no shared runtime between plugins, no changes to OpenClaw itself. If a plugin needs a new theme or UI surface in OpenClaw, land that surface in the monorepo first and reference it here.
+The tests cover plugin reloads and foreground contrast in the portable palettes. The build type-checks and bundles each plugin. The final check validates the built manifests.
+
+Keep each plugin self-contained, with no shared runtime. Add it under `plugins/<name>/` with an `openclaw.plugin.json`, a package named `@openclaw/tidepool-<name>`, and a README with a screenshot. Land any required host changes in OpenClaw first.
 
 ## License
 
-MIT. Names and marks of third parties (for example Red Hat) belong to their owners; themes here are community work, not affiliated with or endorsed by them.
+MIT. Third-party names and marks belong to their owners. These community themes are independent of Red Hat, Inc.
