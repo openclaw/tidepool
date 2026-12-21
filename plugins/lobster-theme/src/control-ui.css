@@ -1,22 +1,4 @@
-/*
- * Lobster theme polish. The portable definition in themes/lobster.json already
- * paints the theme; this stylesheet adds the hand-tuned tokens (with their WCAG AA
- * audit) and the pincer-tip composer; control-ui.ts links the fonts and injects
- * the artwork. Keyed on the qualified theme id so it never leaks into other themes.
- */
-
-
 :root[data-theme-id="lobster-theme/lobster"][data-theme-mode="dark"] {
-  /*
-   * Accent — ember shell orange and bioluminescent teal on deep-sea black.
-   *
-   * WCAG 2.1 AA audit (bg = #071214, relative luminance ≈ 0.0056):
-   *   --accent #f5764a  contrast ≈ 6.8:1 AA ✓
-   *   --primary-foreground #2b0d04 on #f5764a button: 6.1:1 ✓
-   *   --destructive-foreground #2a0409 on #e8566a button: 4.7:1 ✓
-   *   body text --text #dccfbf: 12.2:1 ✓
-   *   worst text pairing --muted on --bg-muted: 5.8:1 ✓
-   */
   --ring: #f5764a;
   --accent: #f5764a;
   --accent-hover: #ff8f66;
@@ -82,21 +64,10 @@
   --font-display: var(--font-body);
   --font-chat: "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* Pincer tips: the composer's top corners scoop inward, the bottom stays round. */
   --chat-composer-corner-shape: scoop scoop round round;
 }
 
 :root[data-theme-id="lobster-theme/lobster"][data-theme-mode="light"] {
-  /*
-   * Accent — cooked-shell red and sea-glass teal on sun-bleached sand.
-   *
-   * WCAG 2.1 AA audit (bg = #f4efe6, relative luminance ≈ 0.86):
-   *   --accent #b83c16  contrast ≈ 5.1:1 AA ✓
-   *   --primary-foreground #fff6ee on #b83c16 button: 5.3:1 ✓
-   *   --destructive-foreground #ffffff on #b8283f button: 6.4:1 ✓
-   *   body text --text #2a3638: 10.4:1 ✓
-   *   worst text pairing --muted on --bg-muted: 5.6:1 ✓ (≥5.0:1 over the artwork)
-   */
   --ring: #b83c16;
   --accent: #b83c16;
   --accent-hover: #a5340f;
@@ -169,16 +140,10 @@
   --font-display: var(--font-body);
   --font-chat: "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* Pincer tips: the composer's top corners scoop inward, the bottom stays round. */
   --chat-composer-corner-shape: scoop scoop round round;
 }
 
-/*
- * Pincer tips: the composer's top corners scoop inward, the bottom stays round.
- * Newer Gateways expose --chat-composer-corner-shape for exactly this; the direct
- * rule keeps the shape on Gateways that predate the token. Engines without
- * corner-shape keep the circular radius.
- */
+/* Gateways predating --chat-composer-corner-shape need the direct rule. */
 :root[data-theme-id="lobster-theme/lobster"] .agent-chat__input {
   corner-shape: scoop scoop round round;
 }
