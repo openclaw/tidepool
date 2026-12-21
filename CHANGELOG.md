@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use the patched HTML parser in the OpenClaw development fixture.
 - Document installing packed themes so workspace dependency links no longer break local installation.
 - Remove the unused TypeBox dependency from both themes and refresh the OpenClaw build tools.
 - Refresh OpenClaw, TypeBox, and pnpm dependencies, and validate built plugin manifests in CI.
