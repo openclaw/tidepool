@@ -2,7 +2,7 @@
 
 | Dark | Light |
 | --- | --- |
-| ![Dark](assets/preview-dark.png) | ![Light](assets/preview-light.png) |
+| ![Dark](https://raw.githubusercontent.com/openclaw/tidepool/main/plugins/redhat-theme/assets/preview-dark.png) | ![Light](https://raw.githubusercontent.com/openclaw/tidepool/main/plugins/redhat-theme/assets/preview-light.png) |
 
 [Build and install the Red Hat archive](https://github.com/openclaw/tidepool#install-a-theme) from the repository root. Choose **Red Hat** in **Settings → Appearance**.
 
