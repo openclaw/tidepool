@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix missing light and dark previews in both packed theme READMEs without adding screenshots to the plugin archives.
+- Use the host's HTML parser for LinkeDOM so the theme build no longer installs domutils 3.
 - Wait seven days before Dependabot proposes new npm and GitHub Actions versions.
 - Use the patched HTML parser in the OpenClaw development fixture.
 - Document installing packed themes so workspace dependency links no longer break local installation.
